@@ -295,6 +295,35 @@ if (existsSync(routesFile)) {
   }
 }
 
+// Turnstile (standard 11 rule 2). The same fix was made by hand on three
+// sites before this check existed: the widget box needs line-height:0 (or the iframe sits on a text
+// line and the box grows a few px when it renders) and a reserved height (or
+// the form shifts), and the script is loaded on interaction, never with the page.
+{
+  const boxes = [];
+  for (const file of htmlFiles) {
+    const rel = relative(ROOT, file).split(sep).join("/");
+    const html = readFileSync(file, "utf8");
+    if (/challenges\.cloudflare\.com\/turnstile/i.test(html)) fail(rel, "loads the Turnstile script with the page (load it when the form is used)");
+    for (const t of tags(html, "div").filter((t) => /\sdata-turnstile\b|\bcf-turnstile\b/.test(t))) {
+      const cls = (attr(t, "class") || "").split(/\s+/).filter(Boolean);
+      if (!cls.length) fail(rel, `Turnstile box has no class to style: ${t}`);
+      boxes.push({ rel, cls });
+    }
+  }
+  if (boxes.length) {
+    const cssFiles = files.filter((f) => f.endsWith(".css"));
+    const css = cssFiles.map((f) => readFileSync(f, "utf8")).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
+    for (const { rel, cls } of boxes) {
+      const body = rules.filter((r) => r.sel.split(",").some((s) => cls.some((c) => new RegExp(`\\.${c}(?![\\w-])\\s*$`).test(s.trim())))).map((r) => r.body).join(";");
+      if (!/(^|;)\s*line-height\s*:\s*0\s*(;|$)/.test(body)) fail(rel, `Turnstile box .${cls.join(".")} has no line-height: 0`);
+      const h = body.match(/(?:^|;)\s*min-height\s*:\s*(\d+)px/);
+      if (!h || +h[1] < 65) fail(rel, `Turnstile box .${cls.join(".")} reserves no height (min-height of at least 65px)`);
+    }
+  }
+}
+
 for (const w of warnings) console.log("warn  " + w);
 for (const f of failures) console.log("FAIL  " + f);
 console.log(`\n${htmlFiles.length} pages checked: ${failures.length} failures, ${warnings.length} warnings`);
