@@ -1,0 +1,118 @@
+/* Design tokens: starter for standard 23 (Design).
+   Replace the {{PLACEHOLDERS}}, then use only these variables in components:
+   no raw px sizes, hex colours or ms durations outside this file.
+   Brand hue: an OKLCH hue angle (0-360), e.g. 160 for green, 250 for blue. */
+
+:root {
+  --hue: {{BRAND_HUE}};
+
+  /* Colour roles (light). Neutrals are tinted toward the brand hue; never pure #000 or #fff. */
+  --paper:      oklch(97.5% 0.008 var(--hue));  /* page */
+  --surface:    oklch(94.5% 0.012 var(--hue));  /* panels, tinted wells */
+  --ink:        oklch(24% 0.03 var(--hue));     /* text */
+  --muted:      oklch(45% 0.025 var(--hue));    /* secondary text, check 4.5:1 on paper and surface */
+  --line:       oklch(86% 0.015 var(--hue));    /* hairlines */
+  --accent:     oklch(45% 0.11 var(--hue));     /* primary action, links, focus: one accent */
+  --accent-ink: oklch(98% 0.005 var(--hue));    /* text on accent */
+  --focus:      var(--accent);
+  --success:    oklch(50% 0.12 150);
+  --warning:    oklch(62% 0.14 70);
+  --error:      oklch(52% 0.17 28);
+
+  /* Fonts: two families at most, self-hosted (standard 10 rule 3). */
+  --font-display: "{{DISPLAY_FONT}}", Georgia, serif;
+  --font-text:    "{{TEXT_FONT}}", system-ui, sans-serif;
+
+  /* Type scale: ratio 1.25 from a 16px body, plus one fluid display step. */
+  --fs-xs:  0.8125rem;  /* 13: notes, small UI; the floor */
+  --fs-s:   0.875rem;   /* 14 */
+  --fs-body: 1rem;      /* 16 */
+  --fs-m:   1.25rem;    /* 20: lead, card titles */
+  --fs-l:   1.5625rem;  /* 25 */
+  --fs-xl:  1.9375rem;  /* 31 */
+  --fs-2xl: 2.4375rem;  /* 39 */
+  --fs-display: clamp(2.5rem, 1.5rem + 3.5vw, 4.25rem); /* 40 to 68: h1, section titles */
+  --lh-display: 1.08;
+  --lh-heading: 1.2;
+  --lh-body: 1.6;
+  --track-display: -0.02em;
+
+  /* Spacing: 4px base. Small steps inside a group, two or more steps between groups. */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+  --section-y: clamp(3.5rem, 2rem + 6vw, 8rem); /* about 56 phone, 80-96 tablet, 112-128 desktop */
+  --gutter: clamp(20px, 5vw, 80px);
+
+  /* Widths */
+  --measure: 68ch;     /* prose */
+  --content: 1240px;   /* everything else except full-bleed media */
+
+  /* Radii: concentric, outer = inner + padding between them. */
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+
+  /* Elevation: soft, offset, layered; never a zero-offset coloured glow. */
+  --shadow-1: 0 1px 2px oklch(20% 0.02 var(--hue) / 0.06), 0 0 0 1px oklch(20% 0.02 var(--hue) / 0.05);
+  --shadow-2: 0 2px 4px oklch(20% 0.02 var(--hue) / 0.05), 0 8px 24px -6px oklch(20% 0.02 var(--hue) / 0.12);
+
+  /* Layers */
+  --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-banner: 300; --z-modal: 400; --z-toast: 500;
+
+  /* Motion: the same tokens on every page. */
+  --dur-press: 140ms;   /* 100-160 */
+  --dur-short: 200ms;   /* hover, tooltip, menu: 150-250 */
+  --dur-long: 360ms;    /* modal, drawer: 250-400 */
+  --dur-reveal: 600ms;  /* a section reveal, stagger included: 400-800 */
+  --stagger: 50ms;      /* 30-80 between items */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);       /* entrances and interface */
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);   /* moving across the screen */
+
+  --tap: 44px;          /* minimum touch target */
+  color-scheme: light;
+}
+
+/* Dark: re-derived, not inverted. Surfaces lighten as they rise; the accent loses a little chroma.
+   Remove this block if the site has one theme. Set a matching <meta name="theme-color"> per scheme. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:      oklch(16% 0.012 var(--hue));
+    --surface:    oklch(20% 0.014 var(--hue));
+    --ink:        oklch(94% 0.01 var(--hue));
+    --muted:      oklch(74% 0.02 var(--hue));
+    --line:       oklch(30% 0.015 var(--hue));
+    --accent:     oklch(74% 0.09 var(--hue));
+    --accent-ink: oklch(18% 0.02 var(--hue));
+    --shadow-1: 0 0 0 1px oklch(100% 0 0 / 0.08);
+    --shadow-2: 0 0 0 1px oklch(100% 0 0 / 0.08), 0 8px 24px -6px oklch(0% 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+/* Base: applies the tokens. */
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--fs-body) / var(--lh-body) var(--font-text);
+  text-wrap: pretty;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--lh-heading); text-wrap: balance; }
+h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--track-display); max-width: 20ch; }
+h2 { font-size: var(--fs-2xl); max-width: 30ch; }
+h3 { font-size: var(--fs-m); }
+p, li { max-width: var(--measure); }
+input, select, textarea { font-size: max(16px, 1rem); } /* under 16px, iPhone Safari zooms in */
+::selection { background: color-mix(in oklch, var(--accent) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a { text-underline-offset: 0.2em; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Reduced motion: end states at once. Content must already be complete without motion (standard 23 rule 34). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

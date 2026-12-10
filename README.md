@@ -11,7 +11,7 @@
 - **95.9% of the top million home pages fail basic accessibility checks** ([WebAIM, 2026](https://webaim.org/projects/million/)), and US website-accessibility lawsuits rose 27% in 2025. [Get the floors right →](standards/09-accessibility.md)
 - A **0.1-second** faster mobile site lifted retail conversions **8.4%** ([Deloitte for Google](https://www.deloitte.com/ie/en/services/consulting/research/milliseconds-make-millions.html)). [Make it fast →](standards/10-performance.md)
 
-Brand, colors and scroll animations are yours. What's here is what almost every site should share, in any industry: fast, secure, visible to Google *and* AI assistants, privacy-compliant, measured properly, built to convert, and solid enough that visitors assume a serious company is behind it.
+Brand, colors and scroll animations are yours; [23 Design](standards/23-design.md) gives the craft that makes any brand look designed rather than AI-generated. What's here is what almost every site should share, in any industry: fast, secure, visible to Google *and* AI assistants, privacy-compliant, measured properly, built to convert, and solid enough that visitors assume a serious company is behind it.
 
 These are lessons learned building and running real business sites with AI coding agents, kept up to date as new ones come in. Free to use.
 
@@ -19,7 +19,7 @@ These are lessons learned building and running real business sites with AI codin
 Coding agents are good at writing a site and bad at remembering everything a site needs. Developers feel it too: 66% say their biggest frustration with AI tools is code that is "almost right, but not quite" ([Stack Overflow survey, 2025](https://survey.stackoverflow.co/2025/ai)). Ask one for a landing page and you get a nice hero, but usually no security headers, a preview copy indexed by Google, a cookie banner that doesn't block anything, AI crawlers silently blocked by the CDN, and copy full of "seamless" and "unlock". Nothing looks broken, so nobody notices.
 
 Point the agent at this repo and it gets:
-- **A checklist it can't skip.** 22 standards in the order you build, each rule with its reason, so the agent knows when an exception is safe.
+- **A checklist it can't skip.** 23 standards in the order you build, each rule with its reason, so the agent knows when an exception is safe.
 - **Working starter files.** Headers, robots.txt with current AI bot names, llms.txt, security.txt, a consent banner, analytics that waits for consent, and JSON-LD.
 - **A way to check its own work.** Every standard ends with the commands that prove it is done, and `check-site.mjs` runs the static checks in CI.
 - **A list of mistakes to avoid.** Outdated advice, invented bot names, soft 404s, and AI-sounding copy, with ways to detect each one.
@@ -40,7 +40,7 @@ It works with any agent that reads files: Claude Code, Codex, Cursor, OpenCode, 
 **Launch day:** [CHECKLIST.md](CHECKLIST.md) is the one-page version.
 
 ## All the standards
-They are numbered in the order you would build a site: **Plan** (01–03: stack, repo, and what buyers ask), **Build** (04–10: content, search, structured data, AI visibility, previews, accessibility, speed), **Convert** (11–13: forms, booking, payments), **Protect** (14–19: hygiene, headers, trust files, domain, privacy, consent), **Maintain** (20: guardrail tests) and **Grow** (21–22: search research loop, backlinks). New standards are added at the end so the numbers your notes use never change. Each one is self-contained: tell your agent *"Apply standard 12 from site-standards"* and it has everything it needs.
+They are numbered in the order you would build a site: **Plan** (01–03: stack, repo, and what buyers ask), **Build** (04–10: content, search, structured data, AI visibility, previews, accessibility, speed), **Convert** (11–13: forms, booking, payments), **Protect** (14–19: hygiene, headers, trust files, domain, privacy, consent), **Maintain** (20: guardrail tests), **Grow** (21–22: search research loop, backlinks) and **Design** (23: added later, but used from the first build). New standards are added at the end so the numbers your notes use never change. Each one is self-contained: tell your agent *"Apply standard 12 from site-standards"* and it has everything it needs.
 
 | # | Standard | Applies to | What it gets you |
 |---|---|---|---|
@@ -66,9 +66,10 @@ They are numbered in the order you would build a site: **Plan** (01–03: stack,
 | 20 | [Guardrail tests](standards/20-guardrail-tests.md) | Every site | Automatic checks so an edit never quietly undoes any of this.<br><sub>`check-site.mjs` (incl. JSON-LD contents and `_headers`), `check-writing.mjs`, owner decisions as tests, CI, exit codes, live checks, sitemap after deploy, `legacy-scan`</sub> |
 | 21 | [Search and answer-engine research](standards/21-search-research.md) | Every site | Know what buyers type and ask, in each language, give each question one page, and improve monthly from real data.<br><sub>Free-tool playbook, clusters and owner briefs, bilingual research, competitor sitemaps, Search Console decision table and per-page export, keyword baseline file, long-question regex, results tracker with incident tags, cadence</sub> |
 | 22 | [Backlinks](standards/22-backlinks.md) | Every live site | A few links a quarter from places buyers and AI assistants actually look.<br><sub>Directories and map profiles, partner pages, local citations, HARO, statistics page, one "from" price per profile, primary category, unlinked mentions, link-spam rules, Links report</sub> |
+| 23 | [Design](standards/23-design.md) | Every site (and small apps) | A site that looks designed and premium on the first build, not like every other AI-made page.<br><sub>Tokens file, spacing and type scales, line length, section padding, one accent, real photos, buttons and 44px targets, banners that never cover the main button, motion timings and easing, one signature moment per page, scroll scenes, device sweep, WebKit pass, before/after review</sub> |
 
 ## What are you building?
-Not every site needs all 22. Find your goal, start with the first link, then add the rest. Every site should end up with the **baseline**: everything except 12 Booking and 13 Payments, which depend on how you make money.
+Not every site needs all 23. Find your goal, start with the first link, then add the rest. Every site should end up with the **baseline**: everything except 12 Booking and 13 Payments, which depend on how you make money.
 
 | If you want to… | Start with | Then add |
 |---|---|---|
@@ -78,6 +79,7 @@ Not every site needs all 22. Find your goal, start with the first link, then add
 | **Get other sites to link to you** | [22 Backlinks](standards/22-backlinks.md) | [03 Win the comparison](standards/03-win-the-comparison.md), to see which directories and lists assistants cite |
 | **Turn visits into booked calls** | [12 Booking](standards/12-booking.md) | [19 Analytics](standards/19-analytics-consent.md), to see which page and campaign booked each one |
 | **Get paid online** (consultations, deposits, courses) | [13 Payments](standards/13-payments.md) | [12 Booking](standards/12-booking.md) for paid calls, [18 Privacy](standards/18-privacy-compliance.md) for terms and refunds |
+| **Make a new site look designed, not AI-generated** | [23 Design](standards/23-design.md) | [04 Content quality](standards/04-content-quality.md) for the visual tells, [09 Accessibility](standards/09-accessibility.md), [10 Performance](standards/10-performance.md) for motion that stays fast |
 | **Collect leads with a form that never drops one** | [11 Forms and email](standards/11-forms-email.md) | [19 Analytics](standards/19-analytics-consent.md), so every lead keeps its source |
 | **Measure your traffic without legal risk** | [19 Analytics and consent](standards/19-analytics-consent.md) | [18 Privacy](standards/18-privacy-compliance.md) |
 | **Spend as little as possible** | [01 Stack and costs](standards/01-stack-costs.md) | |

@@ -16,12 +16,15 @@ One line per standard. Tick on the live domain, not on a preview. Details and co
 - [ ] Consent banner and consent-gated analytics, live host only; UTMs captured (19)
 - [ ] Privacy policy; `forbidden-terms.txt` with the site's banned claims (18)
 - [ ] Copy read against the writing-pattern list in its language, self-check prompt run, and read out loud (04)
+- [ ] DESIGN.md and one tokens file; one type scale, one accent, no off-scale values; one signature moment per page that still reads with no JavaScript and reduced motion (23)
+- [ ] Before / after screenshots at phone, tablet and desktop, light and dark, approved by the owner (23)
 - [ ] `check-site.mjs` passes and runs in CI; each Worker has its own tests (20)
 
 ## Right after launch
 - [ ] Unknown path and AGENTS.md return 404; `*.pages.dev` sends noindex (14)
 - [ ] securityheaders.com A, SSL Labs A (15, 17)
 - [ ] PageSpeed Insights mobile 90+ in all four scores (10, 09)
+- [ ] Device sweep live (320 px to ultrawide, scaled laptops, tablets, foldables; WebKit if Safari is 5%+ of sessions): no sideways scroll, no button under the cookie banner, 44 px targets, full last grid rows; motion p95 frame under ~10 ms at 4x CPU slowdown (23)
 - [ ] Search Console + Bing verified, sitemap submitted; Search Console included in generative AI features (05)
 - [ ] Rich Results Test clean; share preview checked in LinkedIn and WhatsApp (06, 08)
 - [ ] AI bots get 200 (curl with GPTBot, ClaudeBot, PerplexityBot); CDN bot settings match robots.txt (07)
@@ -43,4 +46,5 @@ One line per standard. Tick on the live domain, not on a preview. Details and co
 - [ ] llms.txt and JSON-LD still match prices and offers
 - [ ] Re-run the buyer prompts (3 runs per assistant) and log named, recommended, cited (03)
 - [ ] 3 to 5 new relevant linking domains this quarter, logged (22)
+- [ ] Device sweep at the window sizes analytics now shows, after any layout change (23, 09)
 - [ ] Re-run the audit prompt from the README
