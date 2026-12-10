@@ -54,24 +54,26 @@ Limits checked 2026-10; vendors change them often. The first rows did the work o
    - When unsure, search both queries in a private window in the target country. If most of the top 10 results are the same pages, they share an owner; if the results differ, they are two clusters. An agent uses Bing Webmaster → Keyword Research instead, which lists the top 10 URLs per keyword: search engines block scripted and automated result pages (Avoid).
    - A big cluster (a service, role or location) gets a page; a small one gets an H2 section or a FAQ group on the closest page. Never one page per phrasing.
    - Comparison queries ("X vs Y", "alternatives to X") get their own owner under [03](03-win-the-comparison.md) During rule 8. Branded queries are tracked apart from the rest.
+   - Match the kind of page the top 10 already shows (a service page, a comparison list, an article, a directory). If every result is a kind of page you can't honestly be, don't write one for that query; earn a place on those pages instead ([22](22-backlinks.md)).
 
    *Why:* two pages competing for one query split the signals and both rank lower; pages per phrasing are what Google calls scaled content abuse ([Google](https://developers.google.com/search/docs/essentials/spam-policies)). The results page shows how Google itself groups two phrasings, which no tool's guess beats.
 5. **Write the owner in the buyers' words.**
    - One H1 for the cluster's main intent; H2s are the sub-questions as buyers phrase them.
    - Answer in the first one or two sentences under each H2, then add detail.
-   - Titles and descriptions follow [05 Search basics](05-search.md) rule 1.
+   - Titles and descriptions follow [05 Search basics](05-search.md) rule 1. On comparison and "best" queries the title starts with the query's own words, then one concrete promise (a count, a price ceiling); add the year only if the prices and facts on the page were checked that year.
+   - In your own "best X" or comparison page, don't put yourself first by default: rank by the buyer's criteria, say where you fit, and say plainly where a rival is the better choice.
 
-   *Why:* featured snippets and assistants quote a short, direct answer; a section that opens with background gets skipped for one that opens with the answer.
+   *Why:* featured snippets and assistants quote a short, direct answer; a section that opens with background gets skipped for one that opens with the answer. Assistants also favour lists that read as fair: a self-ranked #1 with no trade-offs reads as an ad, and visitors notice it too.
 6. **FAQ groups carry FAQPage JSON-LD with the same visible text** ([06 Structured data](06-structured-data.md)).
    *Why:* Google shows FAQ rich results only for well-known government and health sites since August 2023 ([Google](https://developers.google.com/search/blog/2023/08/howto-faq-changes)), but the questions still answer real queries, and Bing and assistants read the markup.
 7. **Link and label every owner.**
-   - Internal links from related pages use words from the cluster.
+   - Internal links from related pages use words from the cluster. Each quarter, list your pages with the most clicks and add a link from each to the commercial page it supports, with that page's main query words as the anchor. Never use the same anchor for two different pages.
    - The owner links to each supporting page or section in its cluster, and each one links back.
    - Every owner is reachable from the navigation or a hub page ([05](05-search.md) rule 10).
    - One llms.txt line per owning page with its plain answer ([07 AI visibility](07-ai-visibility.md)).
    - The same facts appear on the page, in JSON-LD, in llms.txt and in the Business Profile.
 
-   *Why:* anchor text tells Google what the target is about ([Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)), and assistants trust facts they find in several places.
+   *Why:* anchor text tells Google what the target is about, the pages that already earn visits pass the most to the pages that earn money, and one anchor pointing at two pages tells Google neither owns the query ([Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)), and assistants trust facts they find in several places.
 8. **Copy changes follow the site's approval rule.** Headings, titles, descriptions and FAQ entries are visitor-facing copy: show before and after, and on regulated sites check every word against the site's banned-terms list ([18 Privacy and compliance](18-privacy-compliance.md)). On bilingual sites, both languages are shown.
    When the searches with the most demand use words the site may not use (by law, platform policy or the owner's own rules), log them with a "banned" flag and map each to the allowed cluster that answers the same need. The word stays off every page, title, alt text and structured data.
    *Why:* a search tweak that adds a banned claim can cost more than the ranking it wins. In one run the largest search in the category used a banned word; the page answered the need in allowed words instead, which is the only version that survives an ad review or a regulator reading the page.
