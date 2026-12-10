@@ -161,6 +161,8 @@ The playbook. An agent can run it on any site, in this order, with nothing but t
 
 Measure in the same sheet: Search Console clicks and impressions per query and page, branded against non-branded queries over time, the *Generative AI* report; Bing's *AI Performance* report (Copilot citations and the grounding queries the AI ran, [Search Engine Land](https://searchengineland.com/bing-webmaster-tools-ai-performance-report-468751)); GA4 key events and the AI assistants channel ([19](19-analytics-consent.md)); the lead-form "how did you find us" answers.
 
+Every before and after comparison lists the Google ranking incidents in or near its window ([status.search.google.com](https://status.search.google.com/summary)), and is marked "confounded" when one falls inside it. *Why:* a core update moves rankings for reasons that have nothing to do with your change. The November 2026 core update ran from Nov 10 to Nov 24 and Google named no target, so posts saying "it hit AI pages" are guesses. Keep the planned window, and add a second cut that starts after the update ends, labelled as such.
+
 ## Check
 - The search log exists in the site's private notes, and every cluster in it has exactly one owning URL and a brief.
 - Bilingual sites: each language has its own seeds and clusters in the log (language column filled).

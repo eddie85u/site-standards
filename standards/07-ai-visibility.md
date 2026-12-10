@@ -29,7 +29,7 @@ How common the accidental block is: since July 2025, new sites on Cloudflare blo
 
    *Why:* each column is a different decision. `OAI-SearchBot` decides whether ChatGPT search can cite you; `GPTBot` only covers training. `Google-Extended` has no effect on Search or AI Overviews. Blocking the wrong one costs citations and gains nothing.
 3. **The CDN's bot setting must agree with robots.txt.** On Cloudflare, check *Security → Settings* and *AI Crawl Control*.
-   *Why:* a zone-level block answers 403 no matter what robots.txt says, and robots.txt looks fine in the repo.
+   *Why:* a zone-level block answers 403 no matter what robots.txt says, and robots.txt looks fine in the repo. Since 2026-07-01 Cloudflare labels bots by behaviour (Search, Agent, Training, Transact, SEO, and others), with Search, Agent and Training as managed presets on every plan; the old "AI Search" category stays only for existing rules ([Cloudflare](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/categories/)). A policy of "allow search and agents, decide on training" maps one to one onto those presets.
 4. **Content-Signal** under `User-agent: *` (Cloudflare's Content Signals Policy): `Content-Signal: search=yes, ai-input=yes, ai-train=yes`, adjusted to the policy.
    *Why:* it states the policy in a form the newer crawlers read, separately for search, answers and training.
 5. **`/llms.txt`** following llmstxt.org (template: `templates/llms.txt`): one H1 with the brand, a `>` summary, short factual paragraphs (what, for whom, where, how to buy, what you don't do), `##` sections of links with one-line descriptions, and an `## Optional` section.
@@ -69,6 +69,7 @@ curl -s https://example.com/ | perl -0pe 's/<(script|style)\b.*?<\/\1>//gis; s/<
 ## Avoid
 - **Outdated or invented user agents.** `Claude-Web` and `anthropic-ai` are retired; `CopilotBot`, `BraveBot`, `NeevaBot`, `PhindBot` are not real crawlers. Compare robots.txt against the table above.
 - **Reporting "AI blocked" from the wrong bot,** for example treating a `GPTBot` block as a ChatGPT search block.
+- **Switching on Cloudflare's Search for Agents without a reason.** The one-toggle site search (beta, November 2026) indexes every page it can reach, including old pricing and test pages, and serves Markdown chunks at `/.well-known/search`. Each account gets 1,000 semantic and 1,000 full-text queries a month shared across all its sites, then $0.75 and $0.10 per 1,000 ([docs](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/), [pricing](https://developers.cloudflare.com/ai-search/platform/limits-pricing/), checked 2026-12). A small site with llms.txt and a sitemap gains little; leave it off unless the owner wants agent search and the site is clean.
 - **`Crawl-delay`**: Google ignores it, others slow down for no benefit on a small site.
 - **`#` comment lines at the top of llms.txt.** A line starting with `# ` is a heading, so a comment header creates several H1s. `grep -c "^# " llms.txt` must print 1.
 - Prices, guarantees or claims in llms.txt that the visible site does not make, or that go stale.

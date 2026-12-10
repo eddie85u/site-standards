@@ -34,6 +34,9 @@ Meeting the floors below puts a site ahead of almost every competitor.
 ## Avoid
 - `outline: none` without a replacement focus style.
 - Placeholder text instead of labels.
+- A `<div>` or `<a>` with a click handler used as an action: `<button>` for actions, `<a href>` for navigation, so keyboard and screen readers get the right behaviour.
+- Anchor links that land with the heading hidden under a sticky header: set `scroll-margin-top` on headings (or `scroll-padding-top` on `html`).
+- A dark theme without `color-scheme` (form controls and scrollbars stay light) or without a matching `theme-color`.
 - Scroll-jacking that breaks the keyboard, find-in-page or the back button.
 - Accessibility overlay widgets: they do not fix the underlying code, and an overlay does not make a site compliant.
 - Nav links hidden below a breakpoint with no menu in their place: phone and tablet visitors can then only scroll or book. A native `popover` menu behind one button gives Escape, outside-click closing and focus handling with no script (close it on in-page link clicks).

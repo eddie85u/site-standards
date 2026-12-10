@@ -50,6 +50,8 @@ The evidence:
 - Quoting "53% of visitors leave after 3 seconds". The 2016 source says visits are "likely to be abandoned", based on benchmark data with no published definition; use the Deloitte or Vodafone numbers instead.
 - Preloading every font weight: each preload competes with the LCP image. Detect: more than two `rel="preload" as="font"` in the head.
 - `loading="lazy"` on the LCP image (delays it).
+- Counting on Cloudflare Polish for AVIF. It converts to AVIF and WebP since November 2026, but not on the Free plan ([Cloudflare](https://developers.cloudflare.com/images/polish/)). Build AVIF and WebP files into the repo (rule 2).
+- `transition: all`: it animates layout properties nobody meant to animate and costs frames. Name the properties, and animate only `transform` and `opacity` (rule 10). Detect: `grep -rn "transition: *all" --include=*.css`.
 - Animation libraries loaded for one effect that CSS can do.
 - Unused JS and CSS from templates or earlier designs. Detect: DevTools → Coverage.
 - Layout shift from banners (cookie consent, announcement bars) that push content down. Overlay them instead.

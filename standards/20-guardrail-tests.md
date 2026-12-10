@@ -37,6 +37,11 @@ Every standard here can be broken by one careless edit, very often by an AI agen
 8. **Run Chrome's `legacy-scan` once per big change, and write down why each finding is kept.** `npx modern-web-guidance@1.0.0 legacy-scan .` lists code that a newer web-platform feature replaces (Modern Web Guidance, [10](10-performance.md) How to build it). Fix what is Baseline widely available ([10](10-performance.md) rule 11); for the rest, add one line per finding to the site's TODO.md or AGENTS.md: the file, the modern feature, and why it stays (for example "reached every browser only in 2026; needs a polyfill").
    *Why:* the scan returns the same findings every time, and without a written reason each new session reopens them. It checks only some of the guides (33 of about 250 in version 1.0), so a clean result does not mean the code is fully modern. On three sites it found 0, 2 and 4 findings; all six were kept, each for a stated reason.
 
+9. **A mistake that shows up twice becomes a check, not another line of instructions.** When the same fix is needed in two changes, add a test, a grep in `check-site.mjs` or a lint rule, and delete any AGENTS.md line the check now covers.
+   *Why:* agents forget written rules under load but cannot merge past a failing check, and instruction files that only grow get skimmed ([Claude Code team on verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), 2026).
+10. **A failing check is fixed at the cause, never worked around.** No skipping a flaky test, no added sleeps, no rerunning until green; a test with no findable cause is deleted with a written reason. A change may not edit the check that judges it in the same commit unless the owner's decision changed (rule 2). After three failed fix attempts, stop and ask a person.
+   *Why:* a flaky test teaches an agent to retry instead of fix, and a check the change can rewrite proves nothing (same source).
+
 ## How to build it
 ```sh
 mkdir -p tests && cp <site-standards>/templates/tests/check-site.mjs tests/

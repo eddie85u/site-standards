@@ -58,11 +58,16 @@ Google says its March 2024 update cut low-quality, unoriginal content in results
 - Counters and stats that animate up to round numbers ("500+", "99%")
 - Triplets everywhere ("fast, simple, and secure"), every section ending on a rhetorical question, emoji as bullet points, Title Case On Every Heading
 - Lorem ipsum, "Your Company", placeholder emails, broken anchors (`href="#"`)
+- Eyebrow labels (a small uppercase word or pill above every heading), "01 / 02 / 03" on feature cards that are not real steps, a subtitle under every heading
+- Badges and pulsing dots ("LIVE", "NEW", "AI") written into the markup instead of rendered from real data
+- A thick coloured stripe down the side of cards or quotes that means nothing (`border-left: 4px`), cards inside cards, a tinted square icon on top of each feature card
+- Type with no system: many font sizes, italic headings, bold body text. Keep one body family, one heading family and one size scale (detect: count the distinct `font-size` values in the CSS); headings get `text-wrap: balance` so no single word sits alone on the last line
+- Filler replaced with invented specifics: when a line says nothing, delete it rather than adding a number or benefit nobody can back
 
 **Code**
 - Libraries loaded for one effect, several analytics loaders, commented-out blocks, `console.log` left in, unused CSS from earlier designs, inline styles repeated across pages
 
-Sources: the banned.md thread ([@VibeMarketer_ on X](https://x.com/VibeMarketer_/status/2121625654949187602), 2026), Wikipedia's field guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop), and our review of three sites' copy in both languages (2026). The Spanish list is our own; we found no published Spanish equivalent.
+Sources: the banned.md thread ([@VibeMarketer_ on X](https://x.com/VibeMarketer_/status/2121625654949187602), 2026), Wikipedia's field guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop), and our review of three sites' copy in both languages (2026). The visual patterns adapt the detectors in [Impeccable](https://impeccable.style) (Apache-2.0) and [unslop-ui](https://github.com/felipebasurto/unslop-ui) (MIT), and the type rules [@koppkev's unslop list](https://x.com/koppkev/status/2124238399192060138) and Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT); restated, not copied. The Spanish list is our own; we found no published Spanish equivalent.
 
 ## The self-check prompt
 The agent runs this on its own draft before handing it over (rule 9), in the draft's language.

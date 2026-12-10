@@ -69,11 +69,14 @@ Worth it when you're buying a new domain anyway and don't mind a second account 
 - Cloudflare *Domain Registration → Manage Domains*: status Active, auto-renew on.
 - dnsviz.net or `dig +dnssec example.com` shows a signed zone.
 - SSL Labs (ssllabs.com/ssltest): grade A.
+- `GET /zones/{zone_id}/settings/min_tls_version` returns `1.2` (or `1.3`), and `tls_1_3` is `on`.
 
 ## Avoid
 - Renewing at the old registrar shortly before a transfer. Within 45 days of a renewal the registry gives that year back to the old registrar and the transfer adds none, so you pay twice ([ICANN](https://www.icann.org/news/advisory-2002-06-06-en)).
 - First-year deals tied to a multi-year purchase (GoDaddy's $0.01 needs three years): the later years are charged at the full renewal price up front, so moving early saves nothing. Read the term before buying.
 - Waiting for the old registrar's renewal date to transfer "so nothing is lost". Nothing is lost by transferring early: the year is added on top of the current expiry, whenever you transfer.
 - Moving DNS between accounts without exporting the zone first (TXT verifications, DKIM keys and MX records are easy to lose).
+- Leaving Minimum TLS at Cloudflare's default, 1.0. Three zones we checked in December 2026 were all still at 1.0 after launch, against rule 2. TLS 1.2 has been the PCI minimum since June 2018 ([Cloudflare](https://developers.cloudflare.com/ssl/reference/protocols/)). Note: Cloudflare says the setting can't be configured for Pages hostnames ([docs](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls/)), so test a TLS 1.0 handshake after changing it, and check payment and booking webhooks still connect.
+- Setting the minimum to 1.3 because a post says so. Post-quantum key agreement needs TLS 1.3 to be *available* (`tls_1_3` on), not required; a 1.3 minimum only cuts off older clients.
 - Enabling DNSSEC at the registrar with an old DS record after changing DNS provider: the domain stops resolving. Remove the old DS first.
 

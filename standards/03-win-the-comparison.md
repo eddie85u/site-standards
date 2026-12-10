@@ -59,8 +59,8 @@ We have seen it work. A US company looking for a bookkeeper asked ChatGPT to com
 
 ## After: measure and improve
 No scheduled job is needed. Once a month (about 30 minutes), note in a sheet:
-1. **Search Console:** branded queries over time, question queries, and the *Generative AI* performance report (AI Overviews and AI Mode impressions per page).
-2. **Bing Webmaster → AI Performance:** citations in Copilot and Bing AI per page, and the sampled "grounding queries", the searches the AI actually ran.
+1. **Search Console:** branded queries over time, question queries, and the *Generative AI* performance report (AI Overviews and AI Mode impressions per page). Since December 2026 also *Insights → Queries leading to your site → Generative AI features*: AI query groups with the share of AI answers that linked you, shown as a band (0-20% up to 80-100%) and only for groups above 100 impressions, plus AI clicks and CTR ([Google](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights), 2026-12-01). It rolls out gradually, and a small site may not reach 100 impressions per group: write "not shown" rather than zero.
+2. **Bing Webmaster → AI Performance:** citations in Copilot and Bing AI per page, and the sampled "grounding queries", the searches the AI actually ran. The preview adds Intents (each grounding query classed, for example Commercial or Research), Topics and Citation Share (your share of citations for the same query) ([Bing](https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/), 2026-06): log which pages are cited for Commercial queries.
 3. **Cloudflare → AI Crawl Control:** requests from `ChatGPT-User`, `Claude-User` and `Perplexity-User` per path mean an assistant opened that page for a real person.
 4. **GA4 AI Assistant channel** (standard 19), and the answers to a lead-form field "How did you find us? If an AI assistant, what did you ask?"
 
@@ -83,8 +83,11 @@ A scheduled tracker (for example Cloudflare's ai-brand-visibility-template) is w
 - The lead form asks how the visitor found you.
 - The last prompt run is less than four months old.
 - Search Console → Settings: the property is **included** in Search generative AI features (an exclusion removes the site from AI Overviews and AI Mode).
+- No snippet limits on pages you want cited: `grep -rn "nosnippet\|max-snippet\|data-nosnippet"` over the HTML returns nothing, and neither does the live `X-Robots-Tag` header. Google links only pages that are indexed and snippet-eligible, after ranking, query fan-out and grounding ([Google](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality), 2026-11).
 
 ## Avoid
+- **A page for every fan-out variant.** Generating many pages for the sub-questions an AI might ask can break Google's scaled content abuse policy ([AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)). One owner per fact family (During, rule 2).
+- **A version of the site only bots see,** or offers and instructions planted only for AI. Google calls showing search engines different content to manipulate them cloaking ([spam policies](https://developers.google.com/search/docs/essentials/spam-policies)), and its AI guide advises against machine-only versions. Case studies sold as wins are self-reported: Akamai's +364% brand presence comes from its own release, and a widely shared fintech "hidden AI offer" story comes only from vendors selling mentions. Anything served by user agent (Markdown for Agents, llms.txt) carries the same facts, prices and offers a person sees.
 - **Keyword density, keyword stuffing, or `<meta name="keywords">`.** Long dead; assistants read meaning, not repetition.
 - **Chunking pages into tiny blocks "for AI".** Google says it is not needed; write normal pages with headings and lead each section with the answer.
 - **Fake freshness:** bumping dates without changing content.
