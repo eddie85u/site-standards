@@ -93,7 +93,7 @@ Limits checked 2026-10; vendors change them often. The first rows did the work o
    **Per page, for the pages with the most impressions:** Performance → Search results → filter Page = the URL → Queries tab, last 3 months → export. Group the queries by the question behind them, then list the groups the page does not answer yet. Each becomes a section or a FAQ entry on that page (the first two rows of the table), in the buyers' words (rule 5). Skip pages changed in the last 60 days: their queries still reflect the old page.
    *Why:* the queries a page already shows for are what Google already thinks it is about; the groups it does not answer are the sections that most often lift it, and they come from real searches rather than a tool's guess.
 10. **Cadence:**
-    - Monthly, 30 minutes: rule 9.
+    - Monthly, 30 minutes: rule 9, each reading appended to the tracker (rule 17).
     - Quarterly, 2 to 3 hours: redo the research (rule 1), refresh clusters, rerun the AI prompt list from [03](03-win-the-comparison.md), the competitor check (rule 13), the page inventory (rule 14), the link check (How to build it, steps 1 and 10) and link reclaiming ([22](22-backlinks.md) rule 8).
     - Yearly: review every title and description.
 11. **Write owners in this order:**
@@ -113,6 +113,8 @@ Limits checked 2026-10; vendors change them often. The first rows did the work o
     *Why:* a recheck can only say what changed if "before" was written down the same way for every site. In one review, one site had a baseline file and two had only the search log, so their results could not be compared on volumes or competitors.
 16. **Never write a search volume no tool returned.** Every number in the log and the baseline names its source (Keyword Planner range, Bing Keyword Research, Search Console impressions). Where no tool gives one, write "no data", never an estimate or a "typical" figure.
     *Why:* language models produce plausible volumes on request, and a guessed number in a sheet looks exactly like a measured one. Pages then get built for searches nobody makes.
+17. **Keep one results tracker per site, and append every reading to it.** Start from [`templates/tracker/`](../templates/tracker/): one long CSV, one row per reading (date, metric, segment, market, engine, value, window, run, confounders, source, note), plus a list of Google incidents and the business's seasons that tag each row they overlap. Seed it from every earlier note and log before the first monthly loop; after that, each loop appends (rule 10). A reading nobody took has no row.
+    *Why:* run notes compare each run with the one before, so a slow trend or a reversal stays invisible, and a later run cannot find the numbers an earlier recheck was meant to compare against. In one review, three sites had their October baselines spread over run notes, logs and a results page, and one site's first 9 days read 18 impressions the day after and 89 six weeks later: only a dated row per reading, with its source, shows which number to trust.
 
 ## How to build it
 The playbook. An agent can run it on any site, in this order, with nothing but the free tools above, a browser and a shell. Steps 1 to 10 change nothing on the live site; all copy changes wait for the owner's approval (rule 8).
@@ -160,7 +162,7 @@ The playbook. An agent can run it on any site, in this order, with nothing but t
 13. **Ship and log:** merge after approval and checks; in the log, record each change with its date and a recheck date 4 to 6 weeks out. Then ask the engines to recrawl the changed URLs: Bing Webmaster → URL Submission (or IndexNow) and Search Console URL inspection → Request indexing ([03](03-win-the-comparison.md) After step 3). Request indexing is in the Search Console screen only: the URL Inspection API reads a page's status but cannot request a crawl ([Google, 2026](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect)).
 14. **Close the run:** in the site's private notes, write for each step what it found, what changed, how long it took, and whether it was worth it. The next run, and any update to this standard, starts from that note.
 
-Measure in the same sheet: Search Console clicks and impressions per query and page, branded against non-branded queries over time, the *Generative AI* report; Bing's *AI Performance* report (Copilot citations and the grounding queries the AI ran, [Search Engine Land](https://searchengineland.com/bing-webmaster-tools-ai-performance-report-468751)); GA4 key events and the AI assistants channel ([19](19-analytics-consent.md)); the lead-form "how did you find us" answers.
+Measure in the results tracker (rule 17; metrics, cadence and how to compare runs in [`templates/tracker/README.md`](../templates/tracker/README.md)): Search Console clicks and impressions per query and page, branded against non-branded queries over time, the *Generative AI* report; Bing's *AI Performance* report (Copilot citations and the grounding queries the AI ran, [Search Engine Land](https://searchengineland.com/bing-webmaster-tools-ai-performance-report-468751)); GA4 key events and the AI assistants channel ([19](19-analytics-consent.md)); the lead-form "how did you find us" answers.
 
 Every before and after comparison lists the Google ranking incidents in or near its window ([status.search.google.com](https://status.search.google.com/summary)), and is marked "confounded" when one falls inside it. *Why:* a core update moves rankings for reasons that have nothing to do with your change. The November 2026 core update ran from Nov 10 to Nov 24 and Google named no target, so posts saying "it hit AI pages" are guesses. Keep the planned window, and add a second cut that starts after the update ends, labelled as such.
 
@@ -175,6 +177,7 @@ Every before and after comparison lists the Google ranking incidents in or near 
 - `check-site.mjs` reports no orphan pages, and lychee exits 0.
 - The last log entry is less than two months old; the last competitor check and page inventory are less than four months old.
 - The last run has a closing note (How to build it, step 14).
+- The results tracker (rule 17) has a row from the last monthly loop, every row names its source, and every row with a window carries the tags of the incidents in `incidents.csv` that overlap it.
 
 ## Avoid
 - **One page per keyword variant** or per city with the same text. Doorway pages and scaled content, both against Google's spam policies.
@@ -191,6 +194,7 @@ Every before and after comparison lists the Google ranking incidents in or near 
 - **Paid keyword tools before the free ones and Search Console are in use.** For a site of tens of pages, the free limits above are enough.
 - **Expected-CTR tables treated as targets.** AI Overviews lower clicks for every position; compare a page against your own pages first.
 - **Copying a competitor's page list.** Their pages show which questions exist, not which ones your buyers ask.
+- **Tagging a preannounced core update as running.** Google can announce a core update weeks before the rollout starts; tag readings only with posted rollout dates. Detect: an `incidents.csv` row of type rollout with no end date and no "Released" entry on its status page.
 - **A volume from a model's memory.** "About 1,200 searches a month" with no tool behind it (rule 16). Detect: a number in the log or baseline with no source column filled.
 
 ## Sources

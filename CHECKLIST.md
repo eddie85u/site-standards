@@ -35,7 +35,7 @@ One line per standard. Tick on the live domain, not on a preview. Details and co
 - [ ] Map profiles and first directories claimed, same facts as the JSON-LD, each linking its owning page (22)
 
 ## Every month
-- [ ] Search Console loop: apply the decision table, one change per page, logged (21)
+- [ ] Search Console loop: apply the decision table, one change per page, logged; readings appended to the results tracker (21)
 
 ## Every few months
 - [ ] security.txt `Expires` still in the future

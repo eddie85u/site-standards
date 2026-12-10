@@ -1,0 +1,6 @@
+start,end,type,tag,site,name,source,note
+2026-09-24,2026-10-08,rollout,spam-2026-09,,September 2026 spam update,https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu,
+2026-11-10,2026-11-24,rollout,core-2026-11,,November 2026 core update,https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc,
+2026-11-24,,announcement,core-2026-12,,December 2026 core update (preannounced),https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X,"Scheduled for December 2026. An announcement tags nothing: change the type to rollout and fill the dates when Google posts them"
+2026-12-08,2026-12-09,rollout,spam-2026-12,,December 2026 spam update,https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z,
+{{YYYY-MM-DD}},{{YYYY-MM-DD}},season,{{tag}},{{domain or blank for all}},{{what moves demand, e.g. tax season}},{{where you learned it}},
