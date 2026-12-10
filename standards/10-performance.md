@@ -19,7 +19,7 @@ The evidence:
    *Why:* main-thread work is what makes taps feel slow (INP), and public CDNs add a connection and a security hole (standard 15).
 5. **CSS:** one stylesheet, loaded normally (not via `onload` tricks); inline only truly critical CSS, if any.
    *Why:* async CSS tricks flash unstyled content, which costs more trust than the milliseconds they save.
-6. **Motion and 3D:** heavy hero animations render a static poster first, start after first paint, pause off-screen, and honour `prefers-reduced-motion`.
+6. **Motion and 3D:** heavy hero animations render a static poster first, start after first paint, pause off-screen, and honour `prefers-reduced-motion`. Keep new motion script to about 3 KB gzipped per page, loaded only on the page that uses it; prefer CSS scroll-driven animations, which cost no script at all.
    *Why:* an animation that blocks the first paint turns a design flourish into a bounce.
 7. **Caching:** versioned assets get a one-year immutable cache (standard 15, rule 9). Do not add Cloudflare Cache Rules ("cache everything") on a Pages domain.
    *Why:* Pages already caches at the edge and purges on every deploy; a custom cache rule can serve stale files or break redirects and Functions.

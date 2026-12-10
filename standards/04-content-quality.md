@@ -55,7 +55,7 @@ Google says its March 2024 update cut low-quality, unoriginal content in results
 - Default template look: purple-to-blue gradients, glassmorphism cards, floating 3D blobs, the same three-card feature grid repeated down the page
 - Stock icons standing in for content (a rocket for "growth", a shield for "security")
 - Fake social proof: logo walls of companies that are not clients, star ratings with no source, testimonials with no name or with AI-generated faces
-- Counters and stats that animate up to round numbers ("500+", "99%")
+- Counters and stats that animate up to round numbers ("500+", "99%"). Print round figures at their value; if the strip needs movement, a short bar under each figure fills once (`scaleX`). Only a real measured figure that is not round may count up, once, in under 800 ms, with `tabular-nums`, and one group per page at most
 - Triplets everywhere ("fast, simple, and secure"), every section ending on a rhetorical question, emoji as bullet points, Title Case On Every Heading
 - Lorem ipsum, "Your Company", placeholder emails, broken anchors (`href="#"`)
 - Eyebrow labels (a small uppercase word or pill above every heading), "01 / 02 / 03" on feature cards that are not real steps, a subtitle under every heading
