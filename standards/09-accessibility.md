@@ -30,6 +30,7 @@ Meeting the floors below puts a site ahead of almost every competitor.
 - Keyboard-only walk through the main conversion path.
 - OS "reduce motion" on: the hero and scroll effects calm down.
 - Lighthouse Accessibility ≥ 95.
+- Device sweep (monthly and after layout changes): the main pages at the window sizes analytics shows for about 90% of sessions (screen size minus browser bars and display scaling), plus a tablet in both orientations and a foldable (344 px cover, about 690 px open), light and dark, motion on and reduced. Fail on sideways scroll, text under another box, content under floating buttons at the page bottom, touch targets under 44 px, a lone last card in a grid. Hit areas can grow without changing the look: padding with an equal negative margin on text links, an absolute `::before` on boxed buttons (2026-12-10).
 
 ## Avoid
 - `outline: none` without a replacement focus style.
@@ -41,5 +42,7 @@ Meeting the floors below puts a site ahead of almost every competitor.
 - Accessibility overlay widgets: they do not fix the underlying code, and an overlay does not make a site compliant.
 - Nav links hidden below a breakpoint with no menu in their place: phone and tablet visitors can then only scroll or book. A native `popover` menu behind one button gives Escape, outside-click closing and focus handling with no script (close it on in-page link clicks).
 - `display:flex` on list items that hold a link plus trailing text: each piece becomes a column, and on a phone the sentence splits into two narrow columns. Keep the text inline and position the marker absolutely.
+- A `view-transition-name`, `filter`, `opacity` below 1 or `mask` on an ancestor of a glass `backdrop-filter` bar: it becomes the backdrop root, so the blur has nothing behind it and page text shows sharp through the bar. Put the name on the blurred element itself (2026-12-10).
+- Floating buttons (chat, sound, back to top) with footer padding sized for phones only: on tablets the last footer line sits under them. Size the bottom padding from the buttons at every width.
 - Wide letter-spacing on small uppercase labels in a multi-column row: at phone width it breaks two-word labels into four lines. Cut the tracking under about 640 px.
 
