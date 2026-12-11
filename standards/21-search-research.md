@@ -95,7 +95,7 @@ Limits checked 2026-10; vendors change them often. The first rows did the work o
    **Per page, for the pages with the most impressions:** Performance → Search results → filter Page = the URL → Queries tab, last 3 months → export. Group the queries by the question behind them, then list the groups the page does not answer yet. Each becomes a section or a FAQ entry on that page (the first two rows of the table), in the buyers' words (rule 5). Skip pages changed in the last 60 days: their queries still reflect the old page.
    *Why:* the queries a page already shows for are what Google already thinks it is about; the groups it does not answer are the sections that most often lift it, and they come from real searches rather than a tool's guess.
 10. **Cadence:**
-    - Monthly, 30 minutes: rule 9, each reading appended to the tracker (rule 17).
+    - Monthly, 30 minutes: rule 9, each reading appended to the tracker (rule 17), lessons written into the standards (rule 18).
     - Quarterly, 2 to 3 hours: redo the research (rule 1), refresh clusters, rerun the AI prompt list from [03](03-win-the-comparison.md), the competitor check (rule 13), the page inventory (rule 14), the link check (How to build it, steps 1 and 10) and link reclaiming ([22](22-backlinks.md) rule 8).
     - Yearly: review every title and description.
 11. **Write owners in this order:**
@@ -117,6 +117,8 @@ Limits checked 2026-10; vendors change them often. The first rows did the work o
     *Why:* language models produce plausible volumes on request, and a guessed number in a sheet looks exactly like a measured one. Pages then get built for searches nobody makes.
 17. **Keep one results tracker per site, and append every reading to it.** Start from [`templates/tracker/`](../templates/tracker/): one long CSV, one row per reading (date, metric, segment, market, engine, value, window, run, confounders, source, note), plus a list of Google incidents and the business's seasons that tag each row they overlap. Seed it from every earlier note and log before the first monthly loop; after that, each loop appends (rule 10). A reading nobody took has no row.
     *Why:* run notes compare each run with the one before, so a slow trend or a reversal stays invisible, and a later run cannot find the numbers an earlier recheck was meant to compare against. In one review, three sites had their October baselines spread over run notes, logs and a results page, and one site's first 9 days read 18 impressions the day after and 89 six weeks later: only a dated row per reading, with its source, shows which number to trust.
+18. **Each run ends by writing what the tracker taught into the standards.** After appending (rule 17), compare every series with all its earlier readings, not only the last one. A change that moved its number across two readings, or failed to after 4 to 6 weeks, is a lesson: write it into the standard it tests, as evidence in that rule's *Why:* (the number, the window, any confounder), as an Avoid entry, or as a changed step, in generic wording. A rule the readings contradict is rewritten or removed, with the readings as the reason. A single reading, a confounded window or under about 100 impressions teaches nothing yet: leave the rule alone. The run's closing summary lists each standard changed and the tracker series behind it, or says "no lessons this run".
+    *Why:* the tracker and the guide only improve each other when the step is written down. Numbers that stay in a tracker change nothing on the next site, and a rule that no reading has tested is still a guess. In one review, two weeks after a round of fixes on three sites, several lessons from that work were in no standard, and the next session would have started from the old rules.
 
 ## How to build it
 The playbook. An agent can run it on any site, in this order, with nothing but the free tools above, a browser and a shell. Steps 1 to 10 change nothing on the live site; all copy changes wait for the owner's approval (rule 8).
@@ -180,6 +182,7 @@ Every before and after comparison lists the Google ranking incidents in or near 
 - The last log entry is less than two months old; the last competitor check and page inventory are less than four months old.
 - The last run has a closing note (How to build it, step 14).
 - The results tracker (rule 17) has a row from the last monthly loop, every row names its source, and every row with a window carries the tags of the incidents in `incidents.csv` that overlap it.
+- The last run's closing summary names the standards it changed and the tracker series behind each, or says there were none (rule 18). `git log --since="<last run date>" -- standards/` in this guide shows the matching commits.
 
 ## Avoid
 - **One page per keyword variant** or per city with the same text. Doorway pages and scaled content, both against Google's spam policies.

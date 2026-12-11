@@ -59,6 +59,13 @@ One file that holds every number the search and answer-engine work has produced,
 - **AI answers:** a rate over 3 runs per prompt ([03](../../standards/03-win-the-comparison.md) After 1); one run is a single sample, so say so in `note`.
 - **One change per page between readings** ([21](../../standards/21-search-research.md) Avoid); write the change and its date in the search log so the tracker row can name it.
 
+## From the tracker back to the guide
+The tracker is also how the standards get tested ([21](../../standards/21-search-research.md) rule 18). At the end of each run:
+1. For every series with two or more readings, write one line: first reading, latest reading, what changed on the page in between, and any confounder.
+2. A change that moved its number, or did not after 4 to 6 weeks, goes into the standard it tests: in the rule's *Why:* as evidence, in Avoid, or as a changed step. Generic wording, no site names.
+3. Put the tracker row's `run` id in the commit message of that guide change, and the changed standard's number in the `note` of the row that proved it, so each side points at the other.
+4. Single readings, confounded windows and series under about 100 impressions wait for the next run.
+
 ## Check
 - Every row has `date`, `site`, `metric`, `value` and `source`; every row with a window has its overlapping incident tags.
 - The newest row is under 6 weeks old (monthly loop) and every quarterly metric under 4 months.
