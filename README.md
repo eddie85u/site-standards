@@ -2,6 +2,12 @@
 
 **Everything a business website needs under the hood, written so your AI coding agent can build it.**
 
+**Start here:** [build a new site](#how-to-use-it) · [audit the one you have](#how-to-use-it) · [launch-day checklist](CHECKLIST.md) · [all 23 standards](#all-the-standards)
+
+![The 23 standards in build order, in seven phases: Plan (01 to 03), Build (04 to 10), Convert (11 to 13), Protect (14 to 19), Maintain (20), Grow (21 and 22) and Design (23)](assets/standards-map.svg)
+
+## Why these rules exist
+
 - A professional-grade site can cost **less than $15 a year** to run. That's the domain; hosting, security, analytics and booking can all be free. [See the stack →](standards/01-stack-costs.md)
 - Cheap first-year domains renew at **nearly double** the cost price ($18 to $23 a year for a .com, against about $11 at cost). Take the deal, move the domain on day 61, and an agent does most of the work for a few cents. [Buy smart →](standards/17-zone-domain.md)
 - In October 2026, two critical PHP flaws let attackers **take over PHP websites without a password**, with over 5 million servers exposed ([BleepingComputer](https://bleepingcomputer.com/news/security/php-ships-emergency-patches-for-critical-php2shell-flaws)). WordPress runs on PHP. The sites built with this guide had **nothing to patch**. [Why static wins →](standards/01-stack-costs.md)
