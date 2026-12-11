@@ -49,12 +49,14 @@ Hosted options (1 and 2) keep you at the lightest PCI level (card data never tou
 - Test mode: a successful payment marks the order paid only after the webhook arrives; a declined card leaves it unpaid; replaying the same webhook changes nothing.
 - A webhook with a wrong signature is rejected with an error status.
 - Changing the amount in the browser's dev tools does not change what is charged.
+- Each payment abuse case in [24](24-abuse-cases.md) (rules 13 to 18: amount and currency, signature, unsigned fields, replays, the return page, double spend) has a passing test.
 - Live mode: one real low-value purchase, then a refund.
 - Before going live, run an independent security review of the Worker and webhook code, for example Cloudflare's [security-audit skill](https://github.com/cloudflare/security-audit-skill), which runs a multi-phase audit with independently verified findings. Run it in a sandbox, since it executes code, and run it even on code another model already reviewed.
 
 ## Avoid
 - Computing a payment signature or hash in JavaScript on the page: anyone can read the secret.
 - Confirming orders from the redirect URL's query string.
+- Trusting every field of a signed event. Some gateways sign only a few named fields; check which, and read the rest back from the gateway's API ([24](24-abuse-cases.md) rule 15).
 - Hard-coded live keys in the repo, even private ones. Rotate any key that was ever committed.
 - Building a full cart for one or two products: a payment link is enough.
 

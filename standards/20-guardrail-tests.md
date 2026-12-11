@@ -41,6 +41,8 @@ Every standard here can be broken by one careless edit, very often by an AI agen
    *Why:* agents forget written rules under load but cannot merge past a failing check, and instruction files that only grow get skimmed ([Claude Code team on verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), 2026).
 10. **A failing check is fixed at the cause, never worked around.** No skipping a flaky test, no added sleeps, no rerunning until green; a test with no findable cause is deleted with a written reason. A change may not edit the check that judges it in the same commit unless the owner's decision changed (rule 2). After three failed fix attempts, stop and ask a person.
    *Why:* a flaky test teaches an agent to retry instead of fix, and a check the change can rewrite proves nothing (same source).
+11. **Abuse cases are tests too.** Each rule of [24](24-abuse-cases.md) that applies to an endpoint has a test named for the case, in that Worker's test file, and `templates/tests/check-abuse.mjs` runs with the live checks (rule 5). A new abuse test is run once against the code without its defence and must fail.
+    *Why:* tests written from the happy path prove the feature works. They say nothing about a changed price, a replayed event or a `null` body, and a test that passes with or without the defence protects nothing.
 
 ## How to build it
 ```sh
@@ -55,6 +57,7 @@ For each Worker: `npm i -D -E vitest @cloudflare/vitest-plugin` (the old name `@
 - `check-site.mjs` exits non-zero and prints each failure with file and reason; run the current template from this repo too, since a site's copy can be older and miss a check.
 - `check-writing.mjs` prints each warning with page, language and pattern group, and exits 0.
 - After a deploy: `check-live.mjs https://example.com --local-sitemap <built sitemap>` prints `0 problems`.
+- `node tests/check-abuse.mjs --site https://example.com --json <form endpoint> --webhook <webhook endpoint>` prints `0 failures` (rule 11).
 - The site's TODO.md or AGENTS.md has a dated line for the last `legacy-scan` and a reason for each kept finding.
 
 ## Avoid

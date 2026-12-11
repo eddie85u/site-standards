@@ -74,6 +74,17 @@ For scale: 96.55% of the 14 billion pages in one large study get no Google traff
     *Why:* most problems on a small site come from a shared source: the description above came from one script on ten pages. A page-by-page fix misses the next page made from the same template and is undone by the next build.
 14. **Pages at Google positions 11 to 20 get links from pages that already rank.** In Search Console → Pages, list the pages with an average position of 11 to 20 for a query that matters, and add a descriptive link (rule 9) to each from one or two of your pages that already get clicks for a related query.
     *Why:* these pages are one step from the first page of results, and an internal link is the one change you can make today without new copy. Google uses links to find pages and understand what they are about ([Google, 2025](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)); a link from a page Google already trusts for the topic says the most. Then wait 4 to 6 weeks before judging ([21](21-search-research.md) rule 9).
+15. **Tell search engines about a change only when it helps.** Match the request to the kind of change:
+   - **Visual only** (layout, colors, images, motion): nothing. The indexed text did not change.
+   - **An edit to a page that is already indexed:** nothing is needed. The sitemap `lastmod` (rule 5) and the normal recrawl cover it. A request only makes it sooner, and is worth it when the edit changes what a searcher or an assistant would quote: a title, a price, an FAQ answer, a fact.
+   - **A new page:** its sitemap entry and a link from an indexed page (rule 10), then one indexing request in Search Console (URL Inspection → Request indexing) and one URL submission to Bing (Bing Webmaster → URL Submission, or IndexNow).
+   - **A removed or moved page:** the redirect or the 404 from rule 6. No request. IndexNow also accepts URLs that now redirect or return 404, if you use it.
+   - **Before asking, inspect.** URL Inspection shows whether the URL is already on Google and when it was last crawled. Ask once per URL.
+
+   *Why:*
+   - Requests are rationed. Google says there is a quota for submitting single URLs, that asking again for the same URL does not make it faster, that a crawl can take from a few days to a few weeks, and that a request does not guarantee indexing ([Google, 2026](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)). It publishes no number; site owners commonly report about 10 requests a day for each property, so plan on that and treat it as unofficial. Inspections have their own daily limit for each property ([Search Console Help, 2026](https://support.google.com/webmasters/answer/9012289)). Spending them on unchanged or cosmetic edits leaves none for the new page that needs one.
+   - For many URLs Google asks for a sitemap instead, and uses `lastmod` when it is consistently accurate ([Google, 2026](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)). That is why rule 5 does the routine work.
+   - Bing allows far more: up to 10,000 URL submissions a day per domain, though a site's real quota can be lower, and it now steers owners to IndexNow ([Bing Webmaster Help, 2026](https://www.bing.com/webmasters/help/URL-Submission-62f2860b)). IndexNow reaches Bing, Yandex, Naver, Seznam, Yep and Amazon from one call, asks for added, updated, removed and redirected URLs, and says not to resubmit unchanged ones ([IndexNow FAQ, 2026](https://www.indexnow.org/faq)). Google does not take part. With Cloudflare's Crawler Hints on ([17](17-zone-domain.md) rule 4), changes are sent to IndexNow for you.
 
 ## How to build it
 - Start each page from `templates/head.html`.
@@ -89,12 +100,14 @@ For scale: 96.55% of the 14 billion pages in one large study get no Google traff
 - A removed URL: `curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://example.com/removed-page` prints `404` with no redirect to `/`.
 - hreflang codes: `grep -rhoE 'hreflang="[^"]+"' site | sort -u` lists only `xx`, `xx-yy` and `x-default` codes, with no `419`, `LA` or `UK`.
 - Search Console → Settings → generative AI features: included.
+- After a new page ships (rule 15): it is in the live sitemap, URL Inspection was run before the one indexing request, and the Bing submission (or IndexNow) is logged. No request was spent on a visual-only change.
 - Rendered head equals the file (rule 12): for one page of each template, `chrome --headless=new --virtual-time-budget=8000 --dump-dom https://example.com/page | tr -d '
 ' | grep -oE '<(title|meta name="description")[^>]*>[^<]*'` prints the same title and description as `tr -d '
 ' < page.html | grep -oE '...'` (same pattern). The `tr` joins tags written over two lines.
 - Language redirect, if the site has one (rule 4): a headless browser with an English locale and a Googlebot user agent stays on the default-language home; the same browser with a normal user agent and `?lang=es` stays too.
 
 ## Avoid
+- Requesting indexing after every deploy, or again for a URL already asked for: the daily allowance is small and repeats do not speed anything up (rule 15).
 - `<meta name="keywords">`: ignored for years; it only tells competitors your keywords.
 - Canonicals pointing to another page, to the `pages.dev` host, or to a URL that redirects.
 - Hreflang without the self-reference, or with a code Google does not support: `es-LA`, `es-419`, `en-UK`. Use `es`, `es-co`, `en-gb`.

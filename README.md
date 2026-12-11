@@ -2,7 +2,7 @@
 
 **Everything a business website needs under the hood, written so your AI coding agent can build it.**
 
-**Start here:** [build a new site](#how-to-use-it) · [audit the one you have](#how-to-use-it) · [launch-day checklist](CHECKLIST.md) · [all 23 standards](#all-the-standards)
+**Start here:** [build a new site](#how-to-use-it) · [audit the one you have](#how-to-use-it) · [launch-day checklist](CHECKLIST.md) · [all 24 standards](#all-the-standards)
 
 ![The 23 standards in build order, in seven phases: Plan (01 to 03), Build (04 to 10), Convert (11 to 13), Protect (14 to 19), Maintain (20), Grow (21 and 22) and Design (23)](assets/standards-map.svg)
 
@@ -25,7 +25,7 @@ These are lessons learned building and running real business sites with AI codin
 Coding agents are good at writing a site and bad at remembering everything a site needs. Developers feel it too: 66% say their biggest frustration with AI tools is code that is "almost right, but not quite" ([Stack Overflow survey, 2025](https://survey.stackoverflow.co/2025/ai)). Ask one for a landing page and you get a nice hero, but usually no security headers, a preview copy indexed by Google, a cookie banner that doesn't block anything, AI crawlers silently blocked by the CDN, and copy full of "seamless" and "unlock". Nothing looks broken, so nobody notices.
 
 Point the agent at this repo and it gets:
-- **A checklist it can't skip.** 23 standards in the order you build, each rule with its reason, so the agent knows when an exception is safe.
+- **A checklist it can't skip.** 24 standards in the order you build, each rule with its reason, so the agent knows when an exception is safe.
 - **Working starter files.** Headers, robots.txt with current AI bot names, llms.txt, security.txt, a consent banner, analytics that waits for consent, and JSON-LD.
 - **A way to check its own work.** Every standard ends with the commands that prove it is done, and `check-site.mjs` runs the static checks in CI.
 - **A list of mistakes to avoid.** Outdated advice, invented bot names, soft 404s, and AI-sounding copy, with ways to detect each one.
@@ -46,7 +46,7 @@ It works with any agent that reads files: Claude Code, Codex, Cursor, OpenCode, 
 **Launch day:** [CHECKLIST.md](CHECKLIST.md) is the one-page version.
 
 ## All the standards
-They are numbered in the order you would build a site: **Plan** (01–03: stack, repo, and what buyers ask), **Build** (04–10: content, search, structured data, AI visibility, previews, accessibility, speed), **Convert** (11–13: forms, booking, payments), **Protect** (14–19: hygiene, headers, trust files, domain, privacy, consent), **Maintain** (20: guardrail tests), **Grow** (21–22: search research loop, backlinks) and **Design** (23: added later, but used from the first build). New standards are added at the end so the numbers your notes use never change. Each one is self-contained: tell your agent *"Apply standard 12 from site-standards"* and it has everything it needs.
+They are numbered in the order you would build a site: **Plan** (01–03: stack, repo, and what buyers ask), **Build** (04–10: content, search, structured data, AI visibility, previews, accessibility, speed), **Convert** (11–13: forms, booking, payments), **Protect** (14–19: hygiene, headers, trust files, domain, privacy, consent), **Maintain** (20: guardrail tests), **Grow** (21–22: search research loop, backlinks) **Design** (23: added later, but used from the first build) and **Abuse cases** (24: added later; it belongs with Convert and Protect, for any site with a form, a booking or a payment). New standards are added at the end so the numbers your notes use never change. Each one is self-contained: tell your agent *"Apply standard 12 from site-standards"* and it has everything it needs.
 
 | # | Standard | Applies to | What it gets you |
 |---|---|---|---|
@@ -73,9 +73,10 @@ They are numbered in the order you would build a site: **Plan** (01–03: stack,
 | 21 | [Search and answer-engine research](standards/21-search-research.md) | Every site | Know what buyers type and ask, in each language, give each question one page, and improve monthly from real data.<br><sub>Free-tool playbook, clusters and owner briefs, bilingual research, competitor sitemaps, Search Console decision table and per-page export, keyword baseline file, long-question regex, results tracker with incident tags, cadence</sub> |
 | 22 | [Backlinks](standards/22-backlinks.md) | Every live site | A few links a quarter from places buyers and AI assistants actually look.<br><sub>Directories and map profiles, partner pages, local citations, HARO, statistics page, one "from" price per profile, primary category, unlinked mentions, link-spam rules, Links report</sub> |
 | 23 | [Design](standards/23-design.md) | Every site (and small apps) | A site that looks designed and premium on the first build, not like every other AI-made page.<br><sub>Tokens file, spacing and type scales, line length, section padding, one accent, real photos, buttons and 44px targets, banners that never cover the main button, motion timings and easing, one signature moment per page, scroll scenes, device sweep, WebKit pass, before/after review</sub> |
+| 24 | [Abuse cases](standards/24-abuse-cases.md) | Sites with a form, booking, payment, login or code | What happens when someone uses the site the wrong way on purpose, and a test for each case.<br><sub>Changed prices and IDs, `/admin`, rate limits per /64, `null` bodies, CORS, open redirects, webhook signatures and unsigned fields, replays, the return page, double spend, unpaid holds, mail relay, reused bot tokens, guessable codes, `check-abuse.mjs`, `ABUSE-CASES.md`</sub> |
 
 ## What are you building?
-Not every site needs all 23. Find your goal, start with the first link, then add the rest. Every site should end up with the **baseline**: everything except 12 Booking and 13 Payments, which depend on how you make money.
+Not every site needs all 24. Find your goal, start with the first link, then add the rest. Every site should end up with the **baseline**: everything except 12 Booking and 13 Payments, which depend on how you make money. 24 Abuse cases applies as soon as the site has a form.
 
 | If you want to… | Start with | Then add |
 |---|---|---|

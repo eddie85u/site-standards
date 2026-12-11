@@ -41,6 +41,7 @@ Gmail requires them from anyone sending over 5,000 messages a day, and after it 
 - mail-tester.com or MXToolbox: SPF, DKIM and DMARC pass.
 - Each Worker has a dated security-audit run in its TODO.md or AGENTS.md, after its last change to input, secrets or email handling (rule 9).
 - `wrangler secret list --name <test-worker>` shows no `*_LIVE` secret outside a test run (rule 10).
+- The form's abuse cases ([24](24-abuse-cases.md) rules 4, 6, 22 and 23) each have a passing test: no relay, no added header, no reused token, a 4xx for a body that is not an object.
 - `dig TXT example.com +short | grep spf` returns one record.
 
 ## Avoid

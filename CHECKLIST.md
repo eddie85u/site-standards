@@ -19,6 +19,7 @@ One line per standard. Tick on the live domain, not on a preview. Details and co
 - [ ] DESIGN.md and one tokens file; one type scale, one accent, no off-scale values; one signature moment per page that still reads with no JavaScript and reduced motion (23)
 - [ ] Before / after screenshots at phone, tablet and desktop, light and dark, approved by the owner (23)
 - [ ] `check-site.mjs` passes and runs in CI; each Worker has its own tests (20)
+- [ ] `ABUSE-CASES.md` filled for every endpoint: each case not applicable (with the reason) or defended with a named test that fails without the defence (24)
 
 ## Right after launch
 - [ ] Unknown path and AGENTS.md return 404; `*.pages.dev` sends noindex (14)
@@ -31,6 +32,7 @@ One line per standard. Tick on the live domain, not on a preview. Details and co
 - [ ] Consent test: no trackers or embeds before Accept, none after Reject, including on the next page (19)
 - [ ] GA4 key events, Clarity linked, AI-assistants channel group, internal-traffic filter Active (19)
 - [ ] Form test end to end, mail only to the configured inbox; SPF, DKIM, DMARC pass (11)
+- [ ] `check-abuse.mjs` on the live endpoints prints 0 failures: no private files, no 500 on a `null` body, unsigned webhook events refused, no CORS for other origins (24)
 - [ ] A failed production deploy sends an alert to an inbox someone reads (02)
 - [ ] No `Access-Control-Allow-Origin: *`; preview bots (LinkedInBot, facebookexternalhit) get 200 (15, 08)
 - [ ] DNSSEC, Crawler Hints, Always Use HTTPS, www redirect keeps path and query (14, 17)
