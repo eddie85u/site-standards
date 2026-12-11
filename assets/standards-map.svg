@@ -2,11 +2,13 @@
 <title id="t">The 23 site standards in build order</title>
 <desc id="d">Seven phases, top to bottom: Plan (standards 01 to 03), Build (04 to 10), Convert (11 to 13), Protect (14 to 19), Maintain (20), Grow (21 and 22) and Design (23).</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10141a"/><stop offset="1" stop-color="#15121c"/></linearGradient></defs>
+<style>@media (prefers-reduced-motion:no-preference){.r{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}@keyframes in{from{opacity:0;transform:translateX(-10px)}}.tv{animation:tv 9s ease-in-out 1.6s infinite backwards}@keyframes tv{0%{transform:translateY(0);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translateY(var(--d));opacity:0}}.pl{animation:pl 9s ease-in-out infinite backwards}@keyframes pl{0%,6%{r:6px}3%{r:8.5px}}}</style>
 <rect width="946" height="548" rx="16" fill="url(#bg)"/>
 <text x="24" y="40" font-size="13" font-weight="700" letter-spacing="2" fill="#8b93a1">SITE STANDARDS</text>
 <text x="24" y="70" font-size="24" font-weight="700" fill="#f3f5f7">23 standards, in the order you build a site</text>
 <line x1="36" y1="122.0" x2="36" y2="470.0" stroke="#2a303b" stroke-width="2"/>
-<circle cx="36" cy="122.0" r="6" fill="#22d3ee" stroke="#10141a" stroke-width="3"/>
+<g class="r" style="animation-delay:0.15s">
+<circle class="pl" style="animation-delay:1.6s" cx="36" cy="122.0" r="6" fill="#22d3ee" stroke="#10141a" stroke-width="3"/>
 <text x="52" y="127.0" font-size="14" font-weight="700" fill="#22d3ee">Plan</text>
 <rect x="132" y="96" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="132" y="106" width="3" height="32" rx="1.5" fill="#22d3ee"/>
 <text x="144" y="117" font-size="12" font-weight="700" fill="#22d3ee">01</text>
@@ -18,7 +20,9 @@
 <text x="372" y="117" font-size="12" font-weight="700" fill="#22d3ee">03</text>
 <text x="392" y="117" font-size="12" font-weight="600" fill="#e7eaee">Win the</text><text x="392" y="133" font-size="12" font-weight="600" fill="#e7eaee">comparison</text>
 <text x="484" y="127.0" font-size="13" fill="#9aa1ad">Pick the stack, set the rules, learn what buyers ask.</text>
-<circle cx="36" cy="180.0" r="6" fill="#a78bfa" stroke="#10141a" stroke-width="3"/>
+</g>
+<g class="r" style="animation-delay:0.27s">
+<circle class="pl" style="animation-delay:3.0s" cx="36" cy="180.0" r="6" fill="#a78bfa" stroke="#10141a" stroke-width="3"/>
 <text x="52" y="185.0" font-size="14" font-weight="700" fill="#a78bfa">Build</text>
 <rect x="132" y="154" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="132" y="164" width="3" height="32" rx="1.5" fill="#a78bfa"/>
 <text x="144" y="175" font-size="12" font-weight="700" fill="#a78bfa">04</text>
@@ -41,7 +45,9 @@
 <rect x="816" y="154" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="816" y="164" width="3" height="32" rx="1.5" fill="#a78bfa"/>
 <text x="828" y="185" font-size="12" font-weight="700" fill="#a78bfa">10</text>
 <text x="848" y="185" font-size="12" font-weight="600" fill="#e7eaee">Performance</text>
-<circle cx="36" cy="238.0" r="6" fill="#fbbf24" stroke="#10141a" stroke-width="3"/>
+</g>
+<g class="r" style="animation-delay:0.39s">
+<circle class="pl" style="animation-delay:4.4s" cx="36" cy="238.0" r="6" fill="#fbbf24" stroke="#10141a" stroke-width="3"/>
 <text x="52" y="243.0" font-size="14" font-weight="700" fill="#fbbf24">Convert</text>
 <rect x="132" y="212" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="132" y="222" width="3" height="32" rx="1.5" fill="#fbbf24"/>
 <text x="144" y="233" font-size="12" font-weight="700" fill="#fbbf24">11</text>
@@ -53,7 +59,9 @@
 <text x="372" y="243" font-size="12" font-weight="700" fill="#fbbf24">13</text>
 <text x="392" y="243" font-size="12" font-weight="600" fill="#e7eaee">Payments</text>
 <text x="484" y="243.0" font-size="13" fill="#9aa1ad">Forms that never lose a lead, bookings and payments.</text>
-<circle cx="36" cy="296.0" r="6" fill="#34d399" stroke="#10141a" stroke-width="3"/>
+</g>
+<g class="r" style="animation-delay:0.51s">
+<circle class="pl" style="animation-delay:5.8s" cx="36" cy="296.0" r="6" fill="#34d399" stroke="#10141a" stroke-width="3"/>
 <text x="52" y="301.0" font-size="14" font-weight="700" fill="#34d399">Protect</text>
 <rect x="132" y="270" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="132" y="280" width="3" height="32" rx="1.5" fill="#34d399"/>
 <text x="144" y="291" font-size="12" font-weight="700" fill="#34d399">14</text>
@@ -73,13 +81,17 @@
 <rect x="702" y="270" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="702" y="280" width="3" height="32" rx="1.5" fill="#34d399"/>
 <text x="714" y="291" font-size="12" font-weight="700" fill="#34d399">19</text>
 <text x="734" y="291" font-size="12" font-weight="600" fill="#e7eaee">Analytics</text><text x="734" y="307" font-size="12" font-weight="600" fill="#e7eaee">and consent</text>
-<circle cx="36" cy="354.0" r="6" fill="#94a3b8" stroke="#10141a" stroke-width="3"/>
+</g>
+<g class="r" style="animation-delay:0.63s">
+<circle class="pl" style="animation-delay:7.2s" cx="36" cy="354.0" r="6" fill="#94a3b8" stroke="#10141a" stroke-width="3"/>
 <text x="52" y="359.0" font-size="14" font-weight="700" fill="#94a3b8">Maintain</text>
 <rect x="132" y="328" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="132" y="338" width="3" height="32" rx="1.5" fill="#94a3b8"/>
 <text x="144" y="349" font-size="12" font-weight="700" fill="#94a3b8">20</text>
 <text x="164" y="349" font-size="12" font-weight="600" fill="#e7eaee">Guardrail</text><text x="164" y="365" font-size="12" font-weight="600" fill="#e7eaee">tests</text>
 <text x="256" y="359.0" font-size="13" fill="#9aa1ad">Tests that stop old mistakes from coming back.</text>
-<circle cx="36" cy="412.0" r="6" fill="#f472b6" stroke="#10141a" stroke-width="3"/>
+</g>
+<g class="r" style="animation-delay:0.75s">
+<circle class="pl" style="animation-delay:8.6s" cx="36" cy="412.0" r="6" fill="#f472b6" stroke="#10141a" stroke-width="3"/>
 <text x="52" y="417.0" font-size="14" font-weight="700" fill="#f472b6">Grow</text>
 <rect x="132" y="386" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="132" y="396" width="3" height="32" rx="1.5" fill="#f472b6"/>
 <text x="144" y="407" font-size="12" font-weight="700" fill="#f472b6">21</text>
@@ -88,11 +100,15 @@
 <text x="258" y="417" font-size="12" font-weight="700" fill="#f472b6">22</text>
 <text x="278" y="417" font-size="12" font-weight="600" fill="#e7eaee">Backlinks</text>
 <text x="370" y="417.0" font-size="13" fill="#9aa1ad">A monthly search loop, and links that count.</text>
-<circle cx="36" cy="470.0" r="6" fill="#fb923c" stroke="#10141a" stroke-width="3"/>
+</g>
+<g class="r" style="animation-delay:0.87s">
+<circle class="pl" style="animation-delay:10.0s" cx="36" cy="470.0" r="6" fill="#fb923c" stroke="#10141a" stroke-width="3"/>
 <text x="52" y="475.0" font-size="14" font-weight="700" fill="#fb923c">Design</text>
 <rect x="132" y="444" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="132" y="454" width="3" height="32" rx="1.5" fill="#fb923c"/>
 <text x="144" y="475" font-size="12" font-weight="700" fill="#fb923c">23</text>
 <text x="164" y="475" font-size="12" font-weight="600" fill="#e7eaee">Design</text>
 <text x="256" y="475.0" font-size="13" fill="#9aa1ad">The craft that makes any brand look designed.</text>
+</g>
+<circle class="tv" style="--d:348px" cx="36" cy="122.0" r="3" fill="#f3f5f7" opacity="0"/>
 <text x="24" y="528" font-size="13" fill="#8b93a1">Each one: the rules with their reasons, starter files, and the commands that prove it is done.</text>
 </svg>
