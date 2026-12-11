@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946 548" width="946" height="548" role="img" aria-labelledby="t d" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
 <title id="t">The 23 site standards in build order</title>
-<desc id="d">Seven phases, top to bottom: Plan (standards 01 to 03), Build (04 to 10), Convert (11 to 13), Protect (14 to 19), Maintain (20), Grow (21 and 22) and Design (23).</desc>
+<desc id="d">Seven phases, top to bottom: Plan (standards 01 to 03), Build (04 to 10), Convert (11 to 13), Protect (14 to 19, and 24), Maintain (20), Grow (21 and 22) and Design (23).</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10141a"/><stop offset="1" stop-color="#15121c"/></linearGradient></defs>
 <style>@media (prefers-reduced-motion:no-preference){.r{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}@keyframes in{from{opacity:0;transform:translateX(-10px)}}.tv{animation:tv 9s ease-in-out 1.6s infinite backwards}@keyframes tv{0%{transform:translateY(0);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translateY(var(--d));opacity:0}}.pl{animation:pl 9s ease-in-out infinite backwards}@keyframes pl{0%,6%{r:6px}3%{r:8.5px}}}</style>
 <rect width="946" height="548" rx="16" fill="url(#bg)"/>
 <text x="24" y="40" font-size="13" font-weight="700" letter-spacing="2" fill="#8b93a1">SITE STANDARDS</text>
-<text x="24" y="70" font-size="24" font-weight="700" fill="#f3f5f7">23 standards, in the order you build a site</text>
+<text x="24" y="70" font-size="24" font-weight="700" fill="#f3f5f7">24 standards, in the order you build a site</text>
 <line x1="36" y1="122.0" x2="36" y2="470.0" stroke="#2a303b" stroke-width="2"/>
 <g class="r" style="animation-delay:0.15s">
 <circle class="pl" style="animation-delay:1.6s" cx="36" cy="122.0" r="6" fill="#22d3ee" stroke="#10141a" stroke-width="3"/>
@@ -81,6 +81,9 @@
 <rect x="702" y="270" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="702" y="280" width="3" height="32" rx="1.5" fill="#34d399"/>
 <text x="714" y="291" font-size="12" font-weight="700" fill="#34d399">19</text>
 <text x="734" y="291" font-size="12" font-weight="600" fill="#e7eaee">Analytics</text><text x="734" y="307" font-size="12" font-weight="600" fill="#e7eaee">and consent</text>
+<rect x="816" y="270" width="108" height="52" rx="8" fill="#1a1f28" stroke="#2a303b"/><rect x="816" y="280" width="3" height="32" rx="1.5" fill="#34d399"/>
+<text x="828" y="291" font-size="12" font-weight="700" fill="#34d399">24</text>
+<text x="848" y="291" font-size="12" font-weight="600" fill="#e7eaee">Abuse</text><text x="848" y="307" font-size="12" font-weight="600" fill="#e7eaee">cases</text>
 </g>
 <g class="r" style="animation-delay:0.63s">
 <circle class="pl" style="animation-delay:7.2s" cx="36" cy="354.0" r="6" fill="#94a3b8" stroke="#10141a" stroke-width="3"/>

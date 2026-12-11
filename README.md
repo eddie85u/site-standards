@@ -4,7 +4,7 @@
 
 **Start here:** [build a new site](#how-to-use-it) · [audit the one you have](#how-to-use-it) · [launch-day checklist](CHECKLIST.md) · [all 24 standards](#all-the-standards)
 
-![The 23 standards in build order, in seven phases: Plan (01 to 03), Build (04 to 10), Convert (11 to 13), Protect (14 to 19), Maintain (20), Grow (21 and 22) and Design (23)](assets/standards-map.svg)
+![The 24 standards in build order, in seven phases: Plan (01 to 03), Build (04 to 10), Convert (11 to 13), Protect (14 to 19, and 24), Maintain (20), Grow (21 and 22) and Design (23)](assets/standards-map.svg)
 
 ## Why these rules exist
 
