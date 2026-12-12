@@ -1,0 +1,134 @@
+{
+ "note": "Search Console query filters (standard 21 rule 19). Paste a regex into Performance > Add filter > Query > Custom (regex), or send it to the API as a dimensionFilterGroups filter with operator includingRegex (excludingRegex for non_brand). RE2 syntax: no lookahead, lookbehind or backreferences. \\b only knows ASCII letters, so words that can end in an accented letter use (^|\\s)...(\\s|$). Replace {{BRAND_REGEX}} (the name and its misspellings, e.g. acme ?co|acmeco) and {{PLACES_REGEX}} (your cities, regions and countries, e.g. austin|texas|usa).",
+ "filters": [
+  {
+   "id": "question_en",
+   "regex": "^(who|what|when|where|why|how|which|can|could|should|would|will|do|does|did|is|are|was|were|has|have)\\b",
+   "shows": "Questions people already ask, in English",
+   "act": "Sort by impressions. Each one with few clicks becomes a heading or FAQ entry, answered in the first sentence, on the page that shows for it"
+  },
+  {
+   "id": "question_es",
+   "regex": "^(qu[eé]|c[oó]mo|cu[aá]nt[oa]s?|cu[aá]l|cu[aá]les|d[oó]nde|cu[aá]ndo|por ?qu[eé]|para qu[eé]|qui[eé]n|qui[eé]nes|es|son|se puede|puedo|hay|sirve)\\s",
+   "shows": "The same in Spanish (accent-safe)",
+   "act": "As above, on the Spanish page"
+  },
+  {
+   "id": "long_8",
+   "regex": "^(?:\\S+\\s+){7,}\\S+$",
+   "shows": "Searches of 8 words or more: conversational and AI-style",
+   "act": "Read them as briefs. Answer the brief in plain sentences on the page shown"
+  },
+  {
+   "id": "long_5",
+   "regex": "^(?:\\S+\\s+){4,}\\S+$",
+   "shows": "Searches of 5 words or more, for sites with few impressions",
+   "act": "Use instead of long_8 while long_8 returns under about 20 rows"
+  },
+  {
+   "id": "prompt_style",
+   "regex": "^(give me|show me|help me|build me|explain|recommend|suggest|generate|summari[sz]e|create|list|compare|find me|tell me|looking for|dame|dime|mu[eé]strame|ay[uú]dame|expl[ií]came|explica|recomi[eé]ndame|recomienda|sugiere|compara)\\s",
+   "shows": "Searches written as an order to an assistant",
+   "act": "Same as long_8; a growing count means assistant-style traffic"
+  },
+  {
+   "id": "first_person",
+   "regex": "^(we|we're|we’re|our|i|i'm|i’m|my)\\s|^(necesito|necesitamos|quiero|queremos|busco|buscamos|tengo|tenemos|mi|mis|somos|soy)\\s",
+   "shows": "Buyers describing their own case (we need, our team, necesito)",
+   "act": "The clearest statement of need you will get for free. Each recurring need becomes a FAQ or a short section in the same words"
+  },
+  {
+   "id": "definition",
+   "regex": "\\b(what is|what are|define|definitions?|meaning|means|stands for)\\b|(^|\\s)(qu[eé] (es|son|significa)|significado|definici[oó]n)(\\s|$)",
+   "shows": "What is X, X meaning",
+   "act": "One-paragraph definition at the top of the owning page or in its FAQ"
+  },
+  {
+   "id": "how_to",
+   "regex": "\\b(how to|how do i|guides?|tutorials?|tips|step by step|checklists?|templates?|examples?)\\b|(^|\\s)(c[oó]mo (hacer|se hace|funciona)|gu[ií]a|paso a paso|plantillas?|ejemplos?|consejos)(\\s|$)",
+   "shows": "Guide, checklist, template and example demand",
+   "act": "A guide or a checklist section; link it to the service page"
+  },
+  {
+   "id": "comparison",
+   "regex": "\\b(vs|versus|compare|compared|comparing|comparisons?|alternatives?|competitors?|instead of|better than|difference between|switch(ing)? from)\\b|(^|\\s)(comparar|comparaci[oó]n|comparativa|alternativas?|diferencias? entre|mejor que|en vez de)(\\s|$)",
+   "shows": "Buyers comparing options",
+   "act": "A comparison section or table near the top of the page that ranks; a comparison page once a pair repeats"
+  },
+  {
+   "id": "best_review",
+   "regex": "\\b(best|top|top[- ]rated|recommended|recommendations?|reviews?|ratings?|legit|scam|trustworthy|worth it|testimonials?|complaints?|reddit|trustpilot)\\b|(^|\\s)(mejor|mejores|opini[oó]n|opiniones|rese[nñ]as?|recomendad[oa]s?|recomendaciones|confiables?|testimonios|vale la pena|estafa)(\\s|$)",
+   "shows": "Shortlist and trust searches",
+   "act": "Proof on the page (reviews, named clients, numbers) and the listings in standard 22"
+  },
+  {
+   "id": "price",
+   "regex": "\\b(prices?|pricing|costs?|fees?|rates?|salary|salaries|how much|per month|per hour|hourly|cheap|cheapest|affordable|budget)\\b|(^|\\s)(precios?|costos?|coste|cuesta|cuestan|cu[aá]nto vale|valor|tarifas?|barat[oa]s?|econ[oó]mic[oa]s?)(\\s|$)",
+   "shows": "Price intent",
+   "act": "Show a price or a from-price and what it includes, high on the page; add the cost question to the FAQ"
+  },
+  {
+   "id": "transactional",
+   "regex": "\\b(hire|hiring|book|booking|appointments?|quote|demo|consult(ation|ations|ant|ants|ing)?|services?|agency|agencies|company|companies|firms?|providers?|outsourc(e|ed|ing))\\b|(^|\\s)(contratar|agendar|citas?|reservar|cotizaci[oó]n|servicios?|empresas?|agencias?|consulta|consultor[ií]a)(\\s|$)",
+   "shows": "Service and ready-to-buy words",
+   "act": "On a service site this matches most queries: read it as a total, and check the top rows land on the page that sells"
+  },
+  {
+   "id": "local",
+   "regex": "(^|\\s)(near me|nearby|nearest|open now|cerca|cerca de m[ií]|{{PLACES_REGEX}})(\\s|$)",
+   "shows": "Place intent",
+   "act": "The place in the title, the H1 and the location page; map profiles (standard 22)"
+  },
+  {
+   "id": "ai_assistants",
+   "regex": "\\b(chatgpt|gpt|openai|claude|gemini|copilot|perplexity|llms?|ai|aeo|geo)\\b|(^|\\s)(ia|inteligencia artificial)(\\s|$)",
+   "shows": "Searches that name AI tools",
+   "act": "Shows whether people look for you through assistant words; feeds standard 03"
+  },
+  {
+   "id": "fresh_year",
+   "regex": "\\b20\\d{2}\\b|\\b(latest|newest|updated|this year)\\b|(^|\\s)(actualizad[oa]|este a[nñ]o|nuev[oa]s?)(\\s|$)",
+   "shows": "Searches with a year or 'latest'",
+   "act": "Date the page, refresh it each year on the same URL"
+  },
+  {
+   "id": "problem",
+   "regex": "\\b(fix|errors?|issues?|problems?|mistakes?|not working|behind|late|penalt(y|ies)|risks?)\\b|(^|\\s)(problemas?|errores|error|riesgos?|efectos secundarios|contraindicaciones|no funciona)(\\s|$)",
+   "shows": "Pain and problem words",
+   "act": "Open the page with the problem in those words"
+  },
+  {
+   "id": "brand",
+   "regex": "{{BRAND_REGEX}}",
+   "shows": "Searches for the business name and its misspellings",
+   "act": "Check the home page is the result and sits first; add misspellings to the pattern"
+  },
+  {
+   "id": "non_brand",
+   "regex": "{{BRAND_REGEX}}",
+   "operator": "excludingRegex",
+   "shows": "Everything earned without the name",
+   "act": "The real size of search demand reaching the site"
+  }
+ ],
+ "not_regex": [
+  {
+   "id": "striking_distance",
+   "how": "Position between 8 and 20, sorted by impressions (table filter: Position greater than 7.9, then smaller than 20.1)",
+   "shows": "Queries one step from page one",
+   "act": "A link from a page that already ranks (standard 05 rule 14), the query's words in a heading, a stronger answer"
+  },
+  {
+   "id": "page_three",
+   "how": "Position greater than 20, sorted by impressions; click each query and open the Pages tab",
+   "shows": "Searches Google half-trusts the site for. If the page shown is not about the search, the site has no page for it",
+   "act": "A cluster with enough impressions and no owning page: propose a page (rule 9 table), link to it from the page shown now"
+  },
+  {
+   "id": "zero_click_pages",
+   "how": "Pages tab, Clicks = 0, sorted by impressions",
+   "shows": "Pages that are shown and never chosen",
+   "act": "Position 1 to 10: rewrite title and description (rule 9 table). Lower: it is a ranking matter, leave the title alone"
+  }
+ ]
+}

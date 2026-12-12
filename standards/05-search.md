@@ -85,6 +85,21 @@ For scale: 96.55% of the 14 billion pages in one large study get no Google traff
    - Requests are rationed. Google says there is a quota for submitting single URLs, that asking again for the same URL does not make it faster, that a crawl can take from a few days to a few weeks, and that a request does not guarantee indexing ([Google, 2026](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)). It publishes no number; site owners commonly report about 10 requests a day for each property, so plan on that and treat it as unofficial. Inspections have their own daily limit for each property ([Search Console Help, 2026](https://support.google.com/webmasters/answer/9012289)). Spending them on unchanged or cosmetic edits leaves none for the new page that needs one.
    - For many URLs Google asks for a sitemap instead, and uses `lastmod` when it is consistently accurate ([Google, 2026](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)). That is why rule 5 does the routine work.
    - Bing allows far more: up to 10,000 URL submissions a day per domain, though a site's real quota can be lower, and it now steers owners to IndexNow ([Bing Webmaster Help, 2026](https://www.bing.com/webmasters/help/URL-Submission-62f2860b)). IndexNow reaches Bing, Yandex, Naver, Seznam, Yep and Amazon from one call, asks for added, updated, removed and redirected URLs, and says not to resubmit unchanged ones ([IndexNow FAQ, 2026](https://www.indexnow.org/faq)). Google does not take part. With Cloudflare's Crawler Hints on ([17](17-zone-domain.md) rule 4), changes are sent to IndexNow for you.
+16. **Submit a new site once, in the few places that feed everything else.** Do the "Yes" rows at launch; the rest need nothing or only matter in their own market. Checked 2026-12-12.
+
+    | Where | Do once | What it buys | Worth it? |
+    |---|---|---|---|
+    | Google Search Console | Verify, submit the sitemap (rule 7) | Google Search, AI Overviews and AI Mode, which read the same index ([Google](https://developers.google.com/search/docs/appearance/ai-features)) | Yes |
+    | Bing Webmaster Tools | Import from Search Console (rule 7) | Bing and Copilot, plus the engines that source from Bing: DuckDuckGo "largely" ([DuckDuckGo](https://duckduckgo.com/duckduckgo-help-pages/results/sources)), Ecosia in part ([Ecosia, 2026](https://support.ecosia.org/article/579-search-results-providers)), Yahoo | Yes |
+    | IndexNow | A key file and a ping, or Cloudflare Crawler Hints ([17](17-zone-domain.md) rule 4) | One call reaches Bing, Yandex, Naver, Seznam, Yep, Amazon and the Internet Archive ([IndexNow](https://www.indexnow.org/searchengines.json)). Not Google | Yes, set once |
+    | Brave Search | The submit form its crawler page links ([Brave](https://search.brave.com/help/brave-search-crawler)), one URL | Brave has its own index, and its Search API supplies web results to AI assistants: Anthropic lists Brave Search as a web-search provider for Claude ([Anthropic subprocessors](https://trust.anthropic.com/subprocessors)), and Brave says Mistral's Le Chat uses it ([Brave, 2025](https://x.com/brave/status/1887612739779965265)) | Yes, a minute. There is no dashboard to check afterwards |
+    | AI search crawlers | Allow them in robots.txt ([07](07-ai-visibility.md) rule 2) | Eligibility for ChatGPT search, Claude, Perplexity and Apple's Siri and Spotlight. There is nowhere to submit | Yes |
+    | Apple Business | Claim the location ([22](22-backlinks.md) rule 6) | Apple Maps, Siri and Spotlight place cards ([Apple, 2026](https://www.apple.com/newsroom/2026/03/introducing-apple-business-a-new-all-in-one-platform-for-businesses-of-all-sizes/)) | Only with a place customers visit |
+    | Yandex, Naver, Seznam webmaster tools | An account and a verification each | Their dashboards. IndexNow already tells them about your pages | Only if you sell in Russia, Korea or Czechia |
+    | Baidu | An account that agencies report needs a mainland China phone number | Baidu | Only with a presence in China |
+    | DuckDuckGo, Ecosia, Qwant, Kagi, Yep, Mojeek | Nothing: none takes submissions | Covered by Bing, Google and IndexNow; Kagi mixes its own small index with other providers ([Kagi](https://help.kagi.com/kagi/search-details/search-sources.html)); Mojeek crawls by itself and finds sites through links | No action |
+
+    *Why:* almost every search box and assistant draws on four indexes: Google, Bing, Brave, and each AI company's own crawler. A site that is in those four is in the rest without asking. Brave is the one people miss: it publishes no crawler name, will not crawl what Googlebot is barred from, and learns pages partly from its browser users who opted in to share them ([Brave](https://search.brave.com/help/brave-search-crawler)), so a new site with no Brave-browser visitors can wait a long time unless it is submitted. The rows marked "only if" cost an account, a foreign-language dashboard and upkeep for markets the business does not serve.
 
 ## How to build it
 - Start each page from `templates/head.html`.
@@ -100,6 +115,7 @@ For scale: 96.55% of the 14 billion pages in one large study get no Google traff
 - A removed URL: `curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://example.com/removed-page` prints `404` with no redirect to `/`.
 - hreflang codes: `grep -rhoE 'hreflang="[^"]+"' site | sort -u` lists only `xx`, `xx-yy` and `x-default` codes, with no `419`, `LA` or `UK`.
 - Search Console → Settings → generative AI features: included.
+- Launch submissions (rule 16): the site's notes list the date for Search Console, Bing, IndexNow or Crawler Hints, and the Brave form. `curl -s https://example.com/robots.txt | grep -iE "OAI-SearchBot|Claude-SearchBot|PerplexityBot"` shows them allowed, and no rule blocks Googlebot (Brave follows it).
 - After a new page ships (rule 15): it is in the live sitemap, URL Inspection was run before the one indexing request, and the Bing submission (or IndexNow) is logged. No request was spent on a visual-only change.
 - Rendered head equals the file (rule 12): for one page of each template, `chrome --headless=new --virtual-time-budget=8000 --dump-dom https://example.com/page | tr -d '
 ' | grep -oE '<(title|meta name="description")[^>]*>[^<]*'` prints the same title and description as `tr -d '
@@ -108,6 +124,8 @@ For scale: 96.55% of the 14 billion pages in one large study get no Google traff
 
 ## Avoid
 - Requesting indexing after every deploy, or again for a URL already asked for: the daily allowance is small and repeats do not speed anything up (rule 15).
+- Paid "submit to 500 search engines" services, and accounts on Yandex, Naver or Baidu for a site that does not sell there (rule 16).
+- Blocking Googlebot on a page you want in Brave or in assistants that use it: Brave will not crawl it either (rule 16).
 - `<meta name="keywords">`: ignored for years; it only tells competitors your keywords.
 - Canonicals pointing to another page, to the `pages.dev` host, or to a URL that redirects.
 - Hreflang without the self-reference, or with a code Google does not support: `es-LA`, `es-419`, `en-UK`. Use `es`, `es-co`, `en-gb`.
